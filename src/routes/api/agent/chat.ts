@@ -62,11 +62,8 @@ const pendingPermissions = new Map<string, {
   approved: boolean | null;
 }>();
 
-function buildAgentConfig(): AgentConfig {
-  const apiKey =
-    typeof process !== "undefined" && process.env.ANTHROPIC_API_KEY
-      ? process.env.ANTHROPIC_API_KEY
-      : undefined;
+function buildAgentConfig(request: Request): AgentConfig {
+  const apiKey = getConfig("ANTHROPIC_API_KEY", request);
 
   return {
     knowledgeBase: {
@@ -90,11 +87,14 @@ function buildAgentConfig(): AgentConfig {
 }
 
 /** Execute a server-side tool on behalf of the agent. */
-async function executeServerTool(tool: {
-  id: string;
-  name: string;
-  args: Record<string, unknown>;
-}): Promise<{ ok: boolean; result?: unknown; error?: string }> {
+async function executeServerTool(
+  tool: {
+    id: string;
+    name: string;
+    args: Record<string, unknown>;
+  },
+  request: Request,
+): Promise<{ ok: boolean; result?: unknown; error?: string }> {
   try {
     switch (tool.name) {
       case "search_website": {
@@ -135,20 +135,12 @@ async function executeServerTool(tool: {
 
       case "submit_enquiry": {
         const deps: EnquiryDeps = {
-          toEmail:
-            getConfig("OMNIEL_ENQUIRY_EMAIL", undefined as unknown as Request) ||
-            contactEmail,
+          toEmail: getConfig("OMNIEL_ENQUIRY_EMAIL", request) || contactEmail,
           origin: "assistant",
         };
 
-        const resendKey =
-          typeof process !== "undefined" && process.env.RESEND_API_KEY
-            ? process.env.RESEND_API_KEY
-            : undefined;
-        const fromEmail =
-          typeof process !== "undefined" && process.env.RESEND_FROM_EMAIL
-            ? process.env.RESEND_FROM_EMAIL
-            : undefined;
+        const resendKey = getConfig("RESEND_API_KEY", request);
+        const fromEmail = getConfig("RESEND_FROM_EMAIL", request);
         if (resendKey) deps.resendApiKey = resendKey;
         if (fromEmail) deps.fromEmail = fromEmail;
 
@@ -161,18 +153,9 @@ async function executeServerTool(tool: {
       }
 
       case "join_waitlist": {
-        const resendKey =
-          typeof process !== "undefined" && process.env.RESEND_API_KEY
-            ? process.env.RESEND_API_KEY
-            : undefined;
-        const fromEmail =
-          typeof process !== "undefined" && process.env.RESEND_FROM_EMAIL
-            ? process.env.RESEND_FROM_EMAIL
-            : undefined;
-        const tokenSecret =
-          typeof process !== "undefined" && process.env.WAITLIST_TOKEN_SECRET
-            ? process.env.WAITLIST_TOKEN_SECRET
-            : undefined;
+        const resendKey = getConfig("RESEND_API_KEY", request);
+        const fromEmail = getConfig("RESEND_FROM_EMAIL", request);
+        const tokenSecret = getConfig("WAITLIST_TOKEN_SECRET", request);
 
         if (!resendKey || !fromEmail || !tokenSecret) {
           return {
@@ -220,6 +203,7 @@ async function executeServerTool(tool: {
 /** Re-process a message after a client-side action result, feeding the tool
  *  result back to the model for the final response. */
 async function replayWithActionResult(
+  request: Request,
   sessionId: string,
   originalMessage: string,
   pageContext: PageContext,
@@ -228,10 +212,10 @@ async function replayWithActionResult(
   result?: unknown,
   error?: string,
 ): Promise<Response> {
-  const config = buildAgentConfig();
+  const config = buildAgentConfig(request);
   const orchestrator = new AgentOrchestrator(config, {
     sessionRegistry,
-    executeServerTool,
+    executeServerTool: (tool) => executeServerTool(tool, request),
   });
 
   // The orchestrator's processMessage starts fresh — it doesn't know about
@@ -374,6 +358,7 @@ export const Route = createFileRoute("/api/agent/chat")({
           pendingActions.delete(actionId);
 
           return replayWithActionResult(
+            request,
             sessionId,
             entry.message,
             entry.pageContext,
@@ -406,10 +391,10 @@ export const Route = createFileRoute("/api/agent/chat")({
           capturedAt: new Date().toISOString(),
         };
 
-        const config = buildAgentConfig();
+        const config = buildAgentConfig(request);
         const deps: AgentDependencies = {
           sessionRegistry,
-          executeServerTool,
+          executeServerTool: (tool) => executeServerTool(tool, request),
         };
 
         const orchestrator = new AgentOrchestrator(config, deps);
