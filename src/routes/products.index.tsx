@@ -16,10 +16,10 @@ export const Route = createFileRoute("/products/")({
   head: () =>
     pageHead({
       path: "/products",
-      title: "The ecosystem | OMNIEL",
+      title: "OMNIEL AI products: NOVA, VYREN, ARVO and KIWI",
       description:
-        "NOVA is OMNIEL's everyday intelligence. VYREN, ARVO and KIWI are the wider ecosystem.",
-      ogTitle: "The OMNIEL ecosystem",
+        "The OMNIEL AI product ecosystem: NOVA, the everyday intelligence in beta, alongside VYREN, ARVO and KIWI at earlier stages of development.",
+      ogTitle: "The OMNIEL AI ecosystem",
       ogDescription: "NOVA is the everyday intelligence. The rest of the ecosystem follows.",
     }),
   component: ProductsIndex,
@@ -38,7 +38,7 @@ function ProductsIndex() {
       />
 
       <Section id="nova">
-        <Eyebrow>Everyday intelligence · Building now</Eyebrow>
+        <Eyebrow>Everyday intelligence · In beta</Eyebrow>
         <Link to="/nova" className="mt-6 block">
           <Panel interactive className="overflow-hidden p-0">
             <div className="grid gap-0 lg:grid-cols-[1fr_1.2fr]">

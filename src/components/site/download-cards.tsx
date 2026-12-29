@@ -14,8 +14,8 @@ const platforms = [
     name: "Windows",
     note: "Windows 10 and 11",
     icon: Monitor,
-    status: "Coming Soon",
-    action: "Join the Waitlist",
+    status: "Beta",
+    action: "Join the beta",
     href: "#waitlist",
   },
 ] as const;

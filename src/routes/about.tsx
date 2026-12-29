@@ -2,19 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ActionLink, Panel, Reveal, Section, SectionHeading } from "@/components/site/primitives";
 import { PageHero } from "@/components/site/primitives";
 import { TeamSection } from "@/components/site/team-section";
-import { location, positioning, principles } from "@/lib/omniel";
+import { company, location, positioning, principles } from "@/lib/omniel";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead({
       path: "/about",
-      title: "About OMNIEL: An AI ecosystem being built from Nigeria",
+      title: "About OMNIEL AI LIMITED — An AI company building from Nigeria",
       description:
-        "OMNIEL is an early-stage AI and technology initiative based in Nigeria, built by a sole founder toward a global frontier AI company.",
-      ogTitle: "About OMNIEL",
+        "OMNIEL AI LIMITED is a registered AI and technology company in Nigeria, building NOVA and an AI-centric ecosystem.",
+      ogTitle: "About OMNIEL AI",
       ogDescription:
-        "Early-stage, Nigeria-based, and building toward a global frontier AI company.",
+        "A registered AI and technology company in Nigeria, building NOVA and the wider ecosystem, founded by Samuel Asagwara.",
     }),
   component: About,
 });
@@ -22,15 +22,15 @@ export const Route = createFileRoute("/about")({
 const stages = [
   {
     label: "Current",
-    body: "An early-stage, pre-launch AI and technology initiative based in Nigeria, with a sole founder and a small circle of collaborators.",
+    body: "A CAC-registered AI and technology company in Nigeria, led by founder Samuel Asagwara with a small, multidisciplinary core team.",
   },
   {
-    label: "Building now",
-    body: "NOVA is coming soon, with VYREN and ARVO at earlier stages. KIWI is an emerging project whose public specification is still being established.",
+    label: "In progress",
+    body: "NOVA has launched and is in beta. VYREN and ARVO are at earlier stages, and KIWI is an emerging project whose public specification is still being established.",
   },
   {
     label: "Planned",
-    body: "Downloadable applications, a broader public presence, and an expanded team.",
+    body: "General-availability downloads, a broader public presence, and an expanded team.",
   },
   {
     label: "Vision",
@@ -47,7 +47,46 @@ function About() {
         lede={positioning.lede}
       />
 
-      <Section id="belief">
+      <Section id="status">
+        <SectionHeading
+          eyebrow="Company status"
+          title="Three separate facts."
+          lede="Registration, funding and operational maturity are different things. They are stated separately so they cannot be confused."
+        />
+        <ul className="mt-12 grid gap-3 sm:grid-cols-3">
+          <Panel className="p-6">
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+              Legal status
+            </p>
+            <p className="mt-3 font-display text-lg leading-snug">Registered</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {company.legalName} is registered with the {company.registration.authority} in{" "}
+              {company.registration.country}.
+            </p>
+          </Panel>
+          <Panel className="p-6">
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+              Funding
+            </p>
+            <p className="mt-3 font-display text-lg leading-snug">None disclosed</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {company.funding}. There is no public fundraising round.
+            </p>
+          </Panel>
+          <Panel className="p-6">
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+              Operational stage
+            </p>
+            <p className="mt-3 font-display text-lg leading-snug">{company.maturity}</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              The company is pre-launch. NOVA has launched and is in beta; the wider ecosystem is
+              still in development.
+            </p>
+          </Panel>
+        </ul>
+      </Section>
+
+      <Section id="belief" className="border-t border-hairline">
         <div className="grid gap-14 lg:grid-cols-[1fr_1fr]">
           <div>
             <blockquote className="text-balance-tight text-2xl leading-[1.25] sm:text-3xl">
@@ -59,9 +98,10 @@ function About() {
               is built and controlled elsewhere. Africa should help build it.
             </p>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              OMNIEL is based in {location}. It has not yet been formally registered, and it is not
-              funded, staffed or operating at scale. What exists is a serious product direction and
-              the work being done on it right now.
+              OMNIEL AI LIMITED is based in {location}. It is registered, but no external funding
+              has been disclosed, and it is not yet staffed or operating at scale. What exists is a
+              registered company, a serious product direction, and the work being done on it right
+              now.
             </p>
           </div>
 

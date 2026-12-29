@@ -56,6 +56,11 @@ describe("pageHead canonical", () => {
     expect(head.links).toBeUndefined();
     expect(metaOf(head, "robots")).toContain("noindex");
   });
+
+  it("marks indexable pages as index, follow", () => {
+    const head = pageHead({ path: "/about", title: "x", description: "y" });
+    expect(metaOf(head, "robots")).toBe("index, follow");
+  });
 });
 
 describe("pageHead social metadata", () => {
@@ -101,6 +106,21 @@ describe("pageHead social metadata", () => {
   it("always supplies a default image so no page shares without a preview", () => {
     expect(metaOf(pageHead({ path: "/x", title: "T", description: "D" }), "og:image")).toBe(
       `${siteUrl}/og-image.png`,
+    );
+  });
+
+  it("supplies alt text for the share image", () => {
+    const head = pageHead({
+      path: "/x",
+      title: "T",
+      description: "D",
+      ogTitle: "Social title",
+      imageAlt: "Custom alt",
+    });
+    expect(metaOf(head, "og:image:alt")).toBe("Custom alt");
+    expect(metaOf(head, "twitter:image:alt")).toBe("Custom alt");
+    expect(metaOf(pageHead({ path: "/x", title: "T", description: "D" }), "og:image:alt")).toBe(
+      "T",
     );
   });
 });

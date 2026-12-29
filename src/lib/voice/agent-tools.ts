@@ -116,10 +116,10 @@ export async function runJoinWaitlist(
   // anything is submitted. It is not part of waitlistSchema because that
   // schema is also used by the website form, which gets confirmation from the
   // user clicking "Join the waitlist" in the browser.
-  if (args.confirmation !== true) {
+  if (args["confirmation"] !== true) {
     const missing: string[] = [];
-    if (!args.name) missing.push("name");
-    if (!args.email || typeof args.email !== "string") missing.push("email");
+    if (!args["name"]) missing.push("name");
+    if (!args["email"] || typeof args["email"] !== "string") missing.push("email");
     missing.push("confirmation");
     return `The waitlist signup was not submitted because these details are missing or invalid: ${missing.join(", ")}. Ask the visitor for them and try again.`;
   }
@@ -136,7 +136,7 @@ export async function runJoinWaitlist(
   }
 
   if (outcome.status === "confirmed") {
-    return `The visitor is already on the NOVA waitlist. Their place is confirmed — we'll email them when NOVA is ready.`;
+    return `The visitor is already on the NOVA beta waitlist. Their place is confirmed — we'll email them when a beta spot opens.`;
   }
 
   return `The waitlist signup was submitted. A confirmation email has been sent to ${outcome.email}. Tell the visitor they need to open that email and click the confirmation link to hold their place — nothing happens until they confirm.`;
@@ -176,7 +176,10 @@ export async function handleAgentToolRequest(
       const wl = deps.waitlist;
       if (!wl) {
         return json(
-          { result: "The waitlist is not configured on the server. Tell the visitor to use the waitlist page on the website instead." },
+          {
+            result:
+              "The waitlist is not configured on the server. Tell the visitor to use the waitlist page on the website instead.",
+          },
           200,
         );
       }

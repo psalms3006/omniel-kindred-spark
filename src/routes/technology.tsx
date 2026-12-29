@@ -15,11 +15,11 @@ export const Route = createFileRoute("/technology")({
   head: () =>
     pageHead({
       path: "/technology",
-      title: "Technology direction | OMNIEL",
+      title: "Technology direction | OMNIEL AI",
       description:
-        "The engineering directions behind OMNIEL: online and offline intelligence, memory, computer interaction, voice, vision, and tool use.",
-      ogTitle: "OMNIEL technology direction",
-      ogDescription: "What OMNIEL is building, at the level of honest engineering direction.",
+        "The engineering directions behind OMNIEL AI: online and offline intelligence, memory, computer interaction, voice, vision, and tool use.",
+      ogTitle: "OMNIEL AI technology direction",
+      ogDescription: "What OMNIEL AI is building, at the level of honest engineering direction.",
     }),
   component: Technology,
 });

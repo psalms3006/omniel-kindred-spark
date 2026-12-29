@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://omniel.com.ng/</loc></url>
-  <url><loc>https://omniel.com.ng/about</loc></url>
-  <url><loc>https://omniel.com.ng/products</loc></url>
-  <url><loc>https://omniel.com.ng/nova</loc></url>
-  <url><loc>https://omniel.com.ng/products/vyren</loc></url>
-  <url><loc>https://omniel.com.ng/products/arvo</loc></url>
-  <url><loc>https://omniel.com.ng/products/kiwi</loc></url>
-  <url><loc>https://omniel.com.ng/technology</loc></url>
-  <url><loc>https://omniel.com.ng/research</loc></url>
-  <url><loc>https://omniel.com.ng/contact</loc></url>
-  <url><loc>https://omniel.com.ng/privacy</loc></url>
+  <url><loc>https://omniel.com.ng/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://omniel.com.ng/about</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omniel.com.ng/products</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://omniel.com.ng/nova</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://omniel.com.ng/waitlist</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://omniel.com.ng/products/vyren</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://omniel.com.ng/products/arvo</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://omniel.com.ng/products/kiwi</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://omniel.com.ng/technology</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omniel.com.ng/research</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://omniel.com.ng/contact</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://omniel.com.ng/privacy</loc><lastmod>2026-12-29</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>

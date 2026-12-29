@@ -1,5 +1,5 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { contactEmail } from "@/lib/omniel";
+import { contactEmail, siteUrl } from "@/lib/omniel";
 import { getConfig, getEnquiriesDb } from "@/lib/automation/runtime-env";
 import { handleAgentToolRequest, type AgentToolDeps } from "@/lib/voice/agent-tools";
 import { createResendEmailSender, createResendWaitlistStore } from "@/lib/waitlist-resend";
@@ -31,9 +31,9 @@ export const Route = createFileRoute("/api/agent/tools")({
 
         // Waitlist pipeline (server-only). Mirrors /api/waitlist's setup so
         // the agent joins the same waitlist with the same double opt-in.
-        const tokenSecret = getConfig("WAITLIST_TOKEN_SECRET");
-        const waitlistApiKey = getConfig("RESEND_API_KEY");
-        const waitlistFrom = getConfig("RESEND_FROM_EMAIL");
+        const tokenSecret = getConfig("WAITLIST_TOKEN_SECRET", request);
+        const waitlistApiKey = getConfig("RESEND_API_KEY", request);
+        const waitlistFrom = getConfig("RESEND_FROM_EMAIL", request);
         if (tokenSecret && waitlistApiKey && waitlistFrom) {
           deps.waitlist = {
             store: createResendWaitlistStore({ apiKey: waitlistApiKey }),

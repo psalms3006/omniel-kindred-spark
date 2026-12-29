@@ -14,11 +14,12 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
       path: "/",
-      title: "Omniel | Get more done.",
+      title: "OMNIEL AI — NOVA, everyday intelligence that gets more done",
       description:
-        "Omniel builds the right kind of intelligence: useful, human, and clear to people who don't write code.",
-      ogTitle: "Omniel | Get more done.",
-      ogDescription: "Omniel builds intelligence for everyday use.",
+        "OMNIEL AI builds NOVA, a voice-first AI assistant for everyday work, alongside the VYREN, ARVO and KIWI ecosystem. A CAC-registered company building from Nigeria.",
+      ogTitle: "OMNIEL AI — Do less. Get more done.",
+      ogDescription:
+        "NOVA is OMNIEL AI's everyday intelligence: a voice-first assistant that carries the planning, the follow-ups and the admin.",
     }),
   component: Home,
 });

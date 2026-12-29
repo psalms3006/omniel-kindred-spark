@@ -199,7 +199,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = [
   {
     name: "join_waitlist",
     description:
-      "Join the NOVA waitlist on the visitor's behalf. NOVA is OMNIEL's everyday intelligence desktop assistant, currently coming soon. ONLY call this after the visitor has explicitly confirmed they want to join — ask 'Would you like me to add you to the NOVA waitlist?' first and wait for a yes. The visitor will receive a confirmation email and must click it to hold their place.",
+      "Join the NOVA beta waitlist on the visitor's behalf. NOVA is OMNIEL AI's everyday intelligence desktop assistant, now in beta on Windows. ONLY call this after the visitor has explicitly confirmed they want to join — ask 'Would you like me to add you to the NOVA waitlist?' first and wait for a yes. The visitor will receive a confirmation email and must click it to hold their place.",
     executionLocation: "server",
     requiresUserConfirmation: true,
     parameters: {

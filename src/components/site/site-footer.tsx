@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Mail } from "lucide-react";
-import { contactEmail, products } from "@/lib/omniel";
+import { contactEmail, products, socialProfiles } from "@/lib/omniel";
 import omnielWordmarkLightMetal from "@/assets/omniel-wordmark-light-metal.webp";
 
 const companyLinks = [
@@ -23,13 +23,9 @@ function XIcon({ className }: { className?: string }) {
 }
 
 const socials = [
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/omniel-ai-limited/",
-    icon: Linkedin,
-  },
-  { label: "Instagram", href: "https://www.instagram.com/_omnielai/?hl=en", icon: Instagram },
-  { label: "X", href: "https://X.com/OMNIELAIng", icon: XIcon },
+  { label: "LinkedIn", href: socialProfiles.linkedin, icon: Linkedin },
+  { label: "Instagram", href: socialProfiles.instagram, icon: Instagram },
+  { label: "X", href: socialProfiles.x, icon: XIcon },
   { label: "Email", href: `mailto:${contactEmail}`, icon: Mail },
 ] as const;
 

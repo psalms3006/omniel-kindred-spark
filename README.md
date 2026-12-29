@@ -4,7 +4,7 @@
 
 **Do more with less.**
 
-The official web platform and intelligence ecosystem showcase for [OMNIEL](https://omniel.com.ng) — an early-stage frontier AI and technology initiative being built from Nigeria for a global audience.
+The official web platform and product showcase for [OMNIEL AI](https://omniel.com.ng) — the brand of OMNIEL AI LIMITED, a CAC-registered AI and technology company building from Nigeria for a global audience.
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)

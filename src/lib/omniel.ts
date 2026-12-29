@@ -1,15 +1,8 @@
-/**
- * Single source of truth for OMNIEL website content.
- *
- * ACCURACY RULES (do not break):
- * - OMNIEL is an early-stage, pre-launch AI & technology initiative based in Nigeria.
- * - No offices, funding, investors, customers, partners, employees, benchmarks or launch dates.
- * - Ambitions must always read as ambitions, never as current capability.
- */
+
 
 export type ProductSlug = "nova" | "vyren" | "arvo" | "kiwi";
 
-export type ProductStatus = "In development" | "Emerging project" | "Coming soon";
+export type ProductStatus = "In development" | "Emerging project" | "In beta";
 
 export type ProductPriority = "flagship" | "roadmap";
 
@@ -20,6 +13,8 @@ export type Product = {
   role: string;
   statement: string;
   summary: string;
+  /** Search-result and social description. Kept within ~155 characters. */
+  seoDescription: string;
   status: ProductStatus;
   priority: ProductPriority;
   /** Real brand mark, not the shared NeuralField placeholder. Only set once an actual asset exists. */
@@ -46,7 +41,9 @@ export const products: Product[] = [
     statement: "Do more, with less unnecessary manual work.",
     summary:
       "NOVA carries the planning, the follow-ups and the admin of everyday work, designed to work online and, where possible, offline.",
-    status: "Coming soon",
+    seoDescription:
+      "NOVA is OMNIEL AI's voice-first desktop AI assistant, now in beta on Windows. It plans, books and files everyday work, then tells you when it's done.",
+    status: "In beta",
     priority: "flagship",
     icon: "/nova-mark.png",
     audience: [
@@ -82,9 +79,9 @@ export const products: Product[] = [
       },
     ],
     notes: [
-      "NOVA is coming soon. Capabilities are at different stages of maturity and not all of them will be production-ready at launch.",
+      "NOVA has launched and is in beta. Capabilities are at different stages of maturity and not all of them are production-ready yet.",
       "Designed to reduce the manual work in everyday computing. No performance figure is published: nothing has been independently measured yet, and an unvalidated number would be quoted long after its caveat was lost.",
-      "The source repository is private. A development build may be made available to visitors.",
+      "Beta access is provided on request through the waitlist.",
     ],
   },
   {
@@ -95,6 +92,8 @@ export const products: Product[] = [
     statement: "Built for complexity.",
     summary:
       "VYREN is OMNIEL's specialist system for developers, engineers and technical users working on hard problems: coding, deep technical reasoning, complex research and voice-first technical conversation.",
+    seoDescription:
+      "VYREN is OMNIEL AI's specialist AI system for developers and engineers: coding, deep technical reasoning, complex research and voice-first technical work.",
     status: "In development",
     priority: "roadmap",
     audience: ["Developers", "Engineers", "Technical users", "People facing complex problems"],
@@ -134,6 +133,8 @@ export const products: Product[] = [
     statement: "Intelligence you can talk to.",
     summary:
       "ARVO combines general-purpose and specialist capability with a strong voice-first direction, built around memory, vision and tool use.",
+    seoDescription:
+      "ARVO is OMNIEL AI's voice-first AI system, built around persistent memory, vision, file control and tool use. In development at OMNIEL AI.",
     status: "In development",
     priority: "roadmap",
     audience: ["General users", "Professionals", "Teams", "Hands-busy environments"],
@@ -175,6 +176,8 @@ export const products: Product[] = [
     statement: "Early, and deliberately quiet.",
     summary:
       "KIWI is a newer OMNIEL project. Its detailed public specification is still being established, and we would rather say nothing than say something inaccurate.",
+    seoDescription:
+      "KIWI is an emerging OMNIEL project. Its detailed public specification is still being established; details will be published when they are real.",
     status: "Emerging project",
     priority: "roadmap",
     audience: ["To be defined"],
@@ -187,6 +190,10 @@ export const products: Product[] = [
 
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 
+/** Public path where a product actually lives. NOVA has a dedicated route. */
+export const productPath = (product: Pick<Product, "slug">) =>
+  product.slug === "nova" ? "/nova" : `/products/${product.slug}`;
+
 export const navigation = [
   { label: "About", to: "/about" },
   { label: "Products", to: "/products" },
@@ -196,10 +203,37 @@ export const navigation = [
 
 export const positioning = {
   headline: "Do more with less.",
-  lede: "OMNIEL is an early-stage AI and technology ecosystem being built from Nigeria, with the ambition of becoming a global frontier AI and technology company.",
+  lede: "OMNIEL AI LIMITED is an artificial intelligence and technology company building NOVA and a wider ecosystem of products from Nigeria.",
   belief:
     "OMNIEL was created around the belief that Africa shouldn't only participate in the technology of the future. It should help define it.",
 };
+
+/**
+ * Legal and operational identity, kept separate on purpose: registration,
+ * funding and maturity are three different facts and must not be blurred.
+ */
+export const company = {
+  brandName: "OMNIEL AI",
+  brandAlias: "OMNIEL",
+  legalName: "OMNIEL AI LIMITED",
+  registration: {
+    registered: true,
+    authority: "Corporate Affairs Commission (CAC)",
+    country: "Nigeria",
+  },
+  funding: "No external funding disclosed",
+  maturity: "Pre-launch",
+  founder: "Samuel Asagwara",
+  description:
+    "OMNIEL AI LIMITED builds NOVA, an everyday intelligence that carries the planning, the follow-ups and the admin, alongside the wider VYREN, ARVO and KIWI ecosystem.",
+} as const;
+
+/** Canonical public profiles. Only genuine, verified accounts belong here. */
+export const socialProfiles = {
+  linkedin: "https://www.linkedin.com/company/omniel-ai-limited/",
+  instagram: "https://www.instagram.com/_omnielai/",
+  x: "https://x.com/OMNIELAIng",
+} as const;
 
 export const principles = [
   {

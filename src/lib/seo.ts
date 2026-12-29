@@ -36,6 +36,8 @@ export type PageHeadInput = {
   ogDescription?: string;
   /** Absolute or root-relative image URL. Defaults to the site OG image. */
   image?: string;
+  /** Alt text for the share image. Defaults to the page's social title. */
+  imageAlt?: string;
   /** "website" for ordinary pages, "article" where genuinely appropriate. */
   ogType?: "website" | "article";
   /** Set for pages that must not be indexed (e.g. an unknown product slug). */
@@ -56,18 +58,23 @@ export function pageHead(input: PageHeadInput) {
       ? input.image
       : absoluteUrl(input.image)
     : absoluteUrl("/og-image.png");
+  const socialTitle = input.ogTitle ?? input.title;
+  const socialDescription = input.ogDescription ?? input.description;
+  const imageAlt = input.imageAlt ?? socialTitle;
 
   const meta: Array<Record<string, string>> = [
     { title: input.title },
     { name: "description", content: input.description },
-    { property: "og:title", content: input.ogTitle ?? input.title },
-    { property: "og:description", content: input.ogDescription ?? input.description },
+    { property: "og:title", content: socialTitle },
+    { property: "og:description", content: socialDescription },
     { property: "og:url", content: url },
     { property: "og:type", content: input.ogType ?? "website" },
     { property: "og:image", content: image },
-    { name: "twitter:title", content: input.ogTitle ?? input.title },
-    { name: "twitter:description", content: input.ogDescription ?? input.description },
+    { property: "og:image:alt", content: imageAlt },
+    { name: "twitter:title", content: socialTitle },
+    { name: "twitter:description", content: socialDescription },
     { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: imageAlt },
   ];
 
   if (input.noindex) {
@@ -77,5 +84,6 @@ export function pageHead(input: PageHeadInput) {
     return { meta };
   }
 
+  meta.push({ name: "robots", content: "index, follow" });
   return { meta, links: [{ rel: "canonical", href: url }] };
 }

@@ -7,11 +7,11 @@ export const Route = createFileRoute("/waitlist")({
   head: () =>
     pageHead({
       path: "/waitlist",
-      title: "Join the NOVA waitlist | OMNIEL",
+      title: "Join the NOVA beta waitlist | OMNIEL AI",
       description:
-        "NOVA is OMNIEL's everyday intelligence. Join the waitlist and we'll email you when there is something to try.",
-      ogTitle: "Join the NOVA waitlist",
-      ogDescription: "Add your name and we'll contact you when NOVA is ready.",
+        "NOVA is OMNIEL AI's everyday intelligence, now in beta. Join the waitlist and we'll email when a beta spot opens.",
+      ogTitle: "Join the NOVA beta waitlist",
+      ogDescription: "Add your name and we'll contact you when a NOVA beta spot opens.",
     }),
   component: WaitlistPage,
 });
@@ -20,9 +20,9 @@ function WaitlistPage() {
   return (
     <>
       <PageHero
-        eyebrow="NOVA / Early access"
-        title="Be first to use NOVA."
-        lede="NOVA is OMNIEL's everyday intelligence. Join the waitlist and we'll email you when there is something worth showing you. No newsletters in between."
+        eyebrow="NOVA / Beta access"
+        title="Join the NOVA beta."
+        lede="NOVA is OMNIEL AI's everyday intelligence, now in beta on Windows. Join the waitlist and we'll email you when a beta spot opens. No newsletters in between."
       />
 
       <Section>
@@ -35,7 +35,7 @@ function WaitlistPage() {
                 it — that keeps someone else from adding your address.
               </li>
               <li>
-                After that, you hear from us when NOVA is ready, and not before. No release date is
+                After that, you hear from us when a beta spot opens, and not before. No date is
                 promised, because none has been set.
               </li>
               <li>You can leave the list at any time by replying to any email from us.</li>

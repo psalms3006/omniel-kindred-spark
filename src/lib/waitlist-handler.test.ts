@@ -183,8 +183,8 @@ describe("handleWaitlistConfirm", () => {
     expect(store.confirm).toHaveBeenCalledWith("ada@example.com", expect.any(String));
     const ack = sendEmail.mock.calls[0]![0];
     expect(ack.subject).toContain("NOVA waitlist");
-    expect(ack.text).toContain("when NOVA is ready");
-    expect(ack.html).toContain("when NOVA is ready");
+    expect(ack.text).toContain("when a beta spot opens");
+    expect(ack.html).toContain("when a beta spot opens");
   });
 
   it("rejects a missing token", async () => {

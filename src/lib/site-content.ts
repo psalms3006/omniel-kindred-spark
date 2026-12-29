@@ -1,4 +1,5 @@
 import {
+  company,
   contactEmail,
   futureDirections,
   location,
@@ -111,12 +112,13 @@ function buildPages(): SitePage[] {
 
   pages.push({
     path: "/",
-    title: "OMNIEL: Do more with less",
+    title: "OMNIEL AI — Do less. Get more done.",
     text: join(
-      positioning.headline,
+      "OMNIEL AI — Do less. Get more done.",
       positioning.lede,
       positioning.belief,
-      `OMNIEL is based in ${location}.`,
+      `${company.legalName} is registered with the ${company.registration.authority} in ${company.registration.country}. The company is ${company.maturity.toLowerCase()}, and ${company.funding.toLowerCase()}.`,
+      `OMNIEL AI is based in ${location}.`,
       `NOVA is the first product. The wider ecosystem is ${products
         .filter((p) => p.slug !== "nova")
         .map((p) => p.name)
@@ -126,11 +128,13 @@ function buildPages(): SitePage[] {
 
   pages.push({
     path: "/about",
-    title: "About OMNIEL",
+    title: "About OMNIEL AI LIMITED",
     text: join(
       positioning.lede,
       positioning.belief,
-      `OMNIEL is based in ${location}.`,
+      `${company.legalName} is registered with the ${company.registration.authority} in ${company.registration.country}.`,
+      `Company status: the company is ${company.maturity.toLowerCase()}, and ${company.funding.toLowerCase()}. NOVA has launched and is in beta; the wider ecosystem is still in development.`,
+      `OMNIEL AI is based in ${location}.`,
       "OMNIEL's principles:",
       principles.map((p) => `${p.title}. ${p.body}`).join(" "),
       "The OMNIEL team:",

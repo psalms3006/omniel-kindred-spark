@@ -4,17 +4,21 @@ import { NovaIcon3D } from "@/components/site/nova-icon-3d";
 import { NovaWaves } from "@/components/site/nova-waves";
 import { Eyebrow, Reveal, Section } from "@/components/site/primitives";
 import { WaitlistForm } from "@/components/site/waitlist-form";
+import { JsonLd } from "@/components/site/json-ld";
+import { productBySlug } from "@/lib/omniel";
 import { pageHead } from "@/lib/seo";
+import { productSchema } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/nova")({
   head: () =>
     pageHead({
       path: "/nova",
-      title: "NOVA | OMNIEL",
+      title: "NOVA — Voice-first AI assistant by OMNIEL AI",
       description:
-        "NOVA carries the planning, the follow-ups and the admin. Join the waitlist for the desktop build.",
-      ogTitle: "NOVA — Meet NOVA",
-      ogDescription: "Meet NOVA.",
+        "NOVA is OMNIEL AI's voice-first desktop AI assistant. It plans, books and files everyday work, then tells you when it's done. Now in beta on Windows.",
+      ogTitle: "NOVA — OMNIEL AI's everyday intelligence",
+      ogDescription:
+        "A voice-first desktop AI assistant that carries the planning, the follow-ups and the admin. In beta on Windows.",
     }),
   component: NovaPage,
 });
@@ -26,8 +30,11 @@ const carries = [
 ] as const;
 
 function NovaPage() {
+  const nova = productBySlug("nova")!;
+
   return (
     <>
+      <JsonLd data={productSchema(nova)} />
       <section className="theme-dark relative overflow-hidden">
         <NovaWaves />
 
@@ -52,7 +59,7 @@ function NovaPage() {
           </a>
 
           <p className="mt-10 text-[0.6rem] uppercase tracking-[0.16em] text-[#b9b1a4]/70">
-            NOVA / A product of OMNIEL
+            NOVA / A product of OMNIEL AI · In beta
           </p>
         </div>
       </section>
@@ -112,10 +119,10 @@ function NovaPage() {
           <Reveal from="left">
             <Eyebrow>The waitlist</Eyebrow>
             <h2 className="mt-6 text-[clamp(2.8rem,5.6vw,5.6rem)] leading-[0.92]">
-              Be first when it lands.
+              Join the beta.
             </h2>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-              Join the waitlist and we&apos;ll send you a build when NOVA is ready. No date
+              Join the waitlist for beta access and we&apos;ll email when a spot opens. No date
               promised, and nothing in between.
             </p>
           </Reveal>
