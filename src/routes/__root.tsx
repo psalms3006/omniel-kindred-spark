@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { LiveKitWidget } from "@/components/site/livekit-widget";
+import { AgentChat } from "@/components/site/agent-chat";
 import { CloudflareAnalytics } from "@/components/site/analytics";
 import { JsonLd } from "@/components/site/json-ld";
 import { siteUrl } from "@/lib/omniel";
@@ -203,6 +204,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <LiveKitWidget />
+      <AgentChat />
     </QueryClientProvider>
   );
 }
