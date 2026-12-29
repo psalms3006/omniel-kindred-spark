@@ -13,8 +13,6 @@
  * into the live analytics property.
  */
 
-
-
 export const CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
 
 export type CfBeaconConfig = {

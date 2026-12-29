@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { handleAgentToolRequest, type AgentToolDeps } from "./agent-tools";
+import type { WaitlistDeps } from "../waitlist-handler";
 
 const SECRET = "test-agent-secret";
 
@@ -69,15 +70,19 @@ describe("handleAgentToolRequest", () => {
   });
 
   describe("join_waitlist", () => {
-    function waitlistDeps(overrides: Partial<{ sendEmail: (e: { to: string; subject: string; html: string; text: string }) => Promise<{ ok: boolean; error?: string }>; store: { upsertPending: () => Promise<{ ok: true; state: "created" | "already-pending" | "already-confirmed" }> } }> = {}): AgentToolDeps {
+    function waitlistDeps(overrides: Partial<WaitlistDeps> = {}): AgentToolDeps {
       return {
         agentSecret: SECRET,
         enquiry: { toEmail: "team@omniel.test" },
         waitlist: {
           tokenSecret: "test-token-secret",
           siteUrl: "https://omniel.test",
-          sendEmail: overrides.sendEmail ?? (async () => ({ ok: true })),
-          store: overrides.store ?? { upsertPending: async () => ({ ok: true, state: "created" as const }) },
+          sendEmail: async () => ({ ok: true as const }),
+          store: {
+            upsertPending: async () => ({ ok: true as const, state: "created" as const }),
+            confirm: async () => ({ ok: true as const }),
+          },
+          ...overrides,
         },
       };
     }
@@ -123,9 +128,14 @@ describe("handleAgentToolRequest", () => {
       const res = await handleAgentToolRequest(
         request({
           tool: "join_waitlist",
-          args: { name: "Ada", email: "ada@example.com", intendedUse: "daily planning", confirmation: true },
+          args: {
+            name: "Ada",
+            email: "ada@example.com",
+            intendedUse: "daily planning",
+            confirmation: true,
+          },
         }),
-        waitlistDeps({ sendEmail, store: { upsertPending } }),
+        waitlistDeps({ sendEmail, store: { upsertPending, confirm: vi.fn() } }),
       );
       const body = (await res.json()) as { result: string };
       expect(res.status).toBe(200);
@@ -142,13 +152,15 @@ describe("handleAgentToolRequest", () => {
     });
 
     it("reports an already-confirmed signup", async () => {
-      const upsertPending = vi.fn().mockResolvedValue({ ok: true, state: "already-confirmed" as const });
+      const upsertPending = vi
+        .fn()
+        .mockResolvedValue({ ok: true, state: "already-confirmed" as const });
       const res = await handleAgentToolRequest(
         request({
           tool: "join_waitlist",
           args: { name: "Ada", email: "ada@example.com", confirmation: true },
         }),
-        waitlistDeps({ store: { upsertPending } }),
+        waitlistDeps({ store: { upsertPending, confirm: vi.fn() } }),
       );
       const body = (await res.json()) as { result: string };
       expect(res.status).toBe(200);
@@ -162,7 +174,7 @@ describe("handleAgentToolRequest", () => {
           tool: "join_waitlist",
           args: { name: "Ada", email: "ada@example.com", confirmation: true },
         }),
-        waitlistDeps({ store: { upsertPending } }),
+        waitlistDeps({ store: { upsertPending, confirm: vi.fn() } }),
       );
       const body = (await res.json()) as { result: string };
       expect(res.status).toBe(200);
@@ -172,7 +184,10 @@ describe("handleAgentToolRequest", () => {
 
     it("tells the model to use the website when waitlist is not configured", async () => {
       const res = await handleAgentToolRequest(
-        request({ tool: "join_waitlist", args: { name: "Ada", email: "ada@example.com", confirmation: true } }),
+        request({
+          tool: "join_waitlist",
+          args: { name: "Ada", email: "ada@example.com", confirmation: true },
+        }),
         { agentSecret: SECRET, enquiry: { toEmail: "team@omniel.test" } },
       );
       const body = (await res.json()) as { result: string };

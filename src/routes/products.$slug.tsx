@@ -9,8 +9,10 @@ import {
   SectionHeading,
   Shell,
 } from "@/components/site/primitives";
-import { productBySlug, products } from "@/lib/omniel";
+import { JsonLd } from "@/components/site/json-ld";
+import { productBySlug, products, type Product } from "@/lib/omniel";
 import { pageHead } from "@/lib/seo";
+import { productSchema } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -42,22 +44,42 @@ export const Route = createFileRoute("/products/$slug")({
       // to be the indexable version of anything.
       return pageHead({
         path: "/products",
-        title: "Product not found | OMNIEL",
+        title: "Product not found | OMNIEL AI",
         description: "This product page does not exist.",
         noindex: true,
       });
     }
     const { product } = loaderData;
-    const title = `${product.name}: ${product.role} | OMNIEL`;
+    const title = `${product.name}: ${product.role} | OMNIEL AI`;
     return pageHead({
       path: `/products/${product.slug}`,
       title,
-      description: product.summary,
-      ...(product.icon ? { image: product.icon } : {}),
+      description: product.seoDescription,
+      ogTitle: `${product.name} — ${product.role} | OMNIEL AI`,
+      ogDescription: product.seoDescription,
     });
   },
   component: ProductPage,
 });
+
+function ElsewhereProductCard({ product }: { product: Product }) {
+  const card = (
+    <Panel interactive className="h-full p-6">
+      <p className="font-display text-lg tracking-[-0.02em]">{product.name}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{product.role}</p>
+    </Panel>
+  );
+
+  return product.slug === "nova" ? (
+    <Link to="/nova" className="block h-full">
+      {card}
+    </Link>
+  ) : (
+    <Link to="/products/$slug" params={{ slug: product.slug }} className="block h-full">
+      {card}
+    </Link>
+  );
+}
 
 function ProductPage() {
   const { product } = Route.useLoaderData();
@@ -65,6 +87,7 @@ function ProductPage() {
 
   return (
     <>
+      <JsonLd data={productSchema(product)} />
       <header id={product.slug} className="relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-48">
         <div className="absolute inset-0 -z-10">
           <Atmosphere variant="band" intensity={product.priority === "flagship" ? 0.95 : 0.7} />
@@ -142,15 +165,11 @@ function ProductPage() {
         </div>
         {product.priority === "roadmap" && (
           <p className="mt-8 text-sm text-muted-foreground">
-            {product.name} is part of the OMNIEL roadmap.{" "}
-            <Link
-              to="/products/$slug"
-              params={{ slug: "nova" }}
-              className="text-foreground underline underline-offset-4"
-            >
+            {product.name} is part of the OMNIEL AI roadmap.{" "}
+            <Link to="/nova" className="text-foreground underline underline-offset-4">
               NOVA
             </Link>{" "}
-            is the everyday intelligence, in active development now.
+            is the everyday intelligence, now in beta.
           </p>
         )}
       </Section>
@@ -160,12 +179,7 @@ function ProductPage() {
         <ul className="mt-8 grid gap-3 sm:grid-cols-3">
           {others.map((p) => (
             <li key={p.slug}>
-              <Link to="/products/$slug" params={{ slug: p.slug }} className="block h-full">
-                <Panel interactive className="h-full p-6">
-                  <p className="font-display text-lg tracking-[-0.02em]">{p.name}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{p.role}</p>
-                </Panel>
-              </Link>
+              <ElsewhereProductCard product={p} />
             </li>
           ))}
         </ul>

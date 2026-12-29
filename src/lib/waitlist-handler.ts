@@ -1,5 +1,5 @@
 import { contactEmail } from "./omniel";
-import { waitlistSchema } from "./waitlist-schema";
+import { waitlistSchema, type WaitlistInput } from "./waitlist-schema";
 import { signWaitlistToken, verifyWaitlistToken } from "./waitlist-token";
 
 export type WaitlistEntry = {
@@ -186,7 +186,7 @@ function renderConfirmEmail(input: {
       ${paragraph("You asked to join the <strong>NOVA</strong> waitlist. Confirm your email and we'll hold your place.")}
       <p style="margin:0 0 22px;">${button("Confirm my place", input.confirmUrl)}</p>
       <p style="margin:0 0 24px;font-family:${SANS};font-size:12px;line-height:1.65;color:${COLORS.muted};">If the button doesn't work, copy this link into your browser:<br /><a href="${safeUrl}" style="color:${COLORS.accent};word-break:break-all;">${safeUrl}</a></p>
-      ${noteBlock("What happens next", "Once you confirm, your place is held. We'll email you when NOVA is ready — nothing in between.")}
+      ${noteBlock("What happens next", "Once you confirm, your place is held. We'll email you when a NOVA beta spot opens — nothing in between.")}
       ${paragraph("If you didn't ask for this, ignore this email. You won't be added, and you won't hear from us again.")}
       ${signoff()}
   `;
@@ -197,7 +197,7 @@ function renderConfirmEmail(input: {
     "You asked to join the NOVA waitlist. Confirm your email and we'll hold your place:",
     input.confirmUrl,
     "",
-    "Once confirmed, your place is held. We'll email you when NOVA is ready.",
+    "Once confirmed, your place is held. We'll email you when a NOVA beta spot opens.",
     "",
     "If you didn't ask for this, ignore this email. You won't be added, and you won't hear from us again.",
     "",
@@ -217,7 +217,7 @@ function renderConfirmedEmail(input: { siteUrl: string }): Omit<WaitlistEmail, "
   const content = `
       <h1 style="margin:0 0 16px;font-family:${SERIF};font-size:34px;font-weight:400;line-height:1.1;letter-spacing:-0.02em;color:${COLORS.ink};">You're on the list.</h1>
       ${paragraph("Your place on the <strong>NOVA</strong> waitlist is confirmed.")}
-      ${paragraph("We'll email you when NOVA is ready to try — nothing in between.")}
+      ${paragraph("We'll email you when a beta spot opens — nothing in between.")}
       ${noteBlock("While you wait", "If you'd like, reply to this email and tell us what you'd use NOVA for. We read every reply.")}
       ${paragraph(`You can leave the list at any time by replying to this email or writing to <a href="mailto:${safeContact}" style="color:${COLORS.accent};">${safeContact}</a>.`)}
       ${signoff()}
@@ -226,7 +226,7 @@ function renderConfirmedEmail(input: { siteUrl: string }): Omit<WaitlistEmail, "
   const text = [
     "You're on the NOVA waitlist.",
     "",
-    "Your place is held. We'll email you when NOVA is ready to try — nothing in between.",
+    "Your place is held. We'll email you when a beta spot opens — nothing in between.",
     "",
     "If you'd like, reply to this email and tell us what you'd use NOVA for. We read every reply.",
     "",
@@ -239,7 +239,7 @@ function renderConfirmedEmail(input: { siteUrl: string }): Omit<WaitlistEmail, "
   return {
     subject: "You're on the NOVA waitlist",
     html: emailFrame(
-      "Your place is held. We'll let you know when NOVA is ready.",
+      "Your place is held. We'll let you know when a beta spot opens.",
       content,
       input.siteUrl,
     ),
@@ -303,8 +303,7 @@ function renderAdminSignupEmail(input: {
 
 /** Core waitlist signup logic, shared by the website endpoint and the agent tool. */
 export type WaitlistSignupResult =
-  | { ok: true; status: "pending" | "confirmed"; email: string }
-  | { ok: false; error: string };
+  { ok: true; status: "pending" | "confirmed"; email: string } | { ok: false; error: string };
 
 export async function processWaitlistSignup(
   data: WaitlistInput,
@@ -317,7 +316,10 @@ export async function processWaitlistSignup(
     if (!store) missing.push("RESEND_API_KEY");
     if (!sendEmail) missing.push("RESEND_FROM_EMAIL");
     console.error(`MISSING REQUIRED CONFIGURATION: ${missing.join(", ")}`);
-    return jsonResponse({ ok: false, error: "The waitlist is not configured yet.", missing }, 503);
+    return {
+      ok: false,
+      error: `The waitlist is not configured yet. Missing: ${missing.join(", ")}.`,
+    };
   }
 
   const now = deps.now?.() ?? Date.now();
@@ -397,10 +399,7 @@ export async function handleWaitlistSignup(
     const status = result.error.includes("configured") ? 503 : 502;
     return jsonResponse({ ok: false, error: result.error }, status);
   }
-  return jsonResponse(
-    { ok: true, status: result.status },
-    200,
-  );
+  return jsonResponse({ ok: true, status: result.status }, 200);
 }
 
 /** POST body: { token } */

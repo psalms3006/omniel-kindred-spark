@@ -15,32 +15,10 @@ import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { LiveKitWidget } from "@/components/site/livekit-widget";
 import { CloudflareAnalytics } from "@/components/site/analytics";
-import { contactEmail, siteUrl } from "@/lib/omniel";
+import { JsonLd } from "@/components/site/json-ld";
+import { siteUrl } from "@/lib/omniel";
+import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { Atmosphere } from "@/components/site/atmosphere";
-
-/**
- * Organization structured data. Every field here is either a fact stated
- * elsewhere on the site (name, url, description, founder) or omitted — no
- * invented sameAs/social links, address, founding date, or anything not
- * already public. This is the authoritative signal search engines (and
- * generative answers pulling from search) should prefer over guessing from
- * scattered, unrelated indexed pages.
- */
-const ORGANIZATION_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "OMNIEL",
-  url: siteUrl,
-  logo: `${siteUrl}/icon-512.png`,
-  email: contactEmail,
-  description:
-    "OMNIEL builds NOVA, an everyday intelligence that carries the planning, the follow-ups and the admin. The wider ecosystem includes VYREN, ARVO and KIWI.",
-  founder: {
-    "@type": "Person",
-    name: "Samuel Asagwara",
-    jobTitle: "Founder / AI Engineer",
-  },
-};
 
 function NotFoundComponent() {
   return (
@@ -142,20 +120,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OMNIEL: Do less. Get more done." },
+      { title: "OMNIEL AI — Do less. Get more done." },
       {
         name: "description",
         content:
-          "OMNIEL builds NOVA, an everyday intelligence that carries the planning, the follow-ups and the admin — so the day feels like yours again.",
+          "OMNIEL AI builds NOVA, an everyday intelligence that carries the planning, the follow-ups and the admin. An AI company building from Nigeria.",
       },
-      { name: "author", content: "OMNIEL" },
-      { property: "og:site_name", content: "OMNIEL" },
+      { name: "author", content: "OMNIEL AI LIMITED" },
+      { name: "application-name", content: "OMNIEL AI" },
+      { property: "og:site_name", content: "OMNIEL AI" },
+      { property: "og:locale", content: "en_NG" },
       // og:type, og:url, og:title, og:description and og:image are set
       // per-page by pageHead(). Declaring og:url here made every shared link
       // preview as the homepage, whatever was actually shared.
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:site", content: "@OMNIELAIng" },
+      { name: "twitter:creator", content: "@OMNIELAIng" },
       { name: "twitter:image", content: `${siteUrl}/og-image.png` },
       { name: "theme-color", content: "#f2ebde" },
     ],
@@ -197,11 +179,8 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Cloudflare Web Analytics. Rendered only in production with a
             configured VITE_CF_BEACON_TOKEN; a no-op otherwise. */}
         <CloudflareAnalytics />
-        <script
-          type="application/ld+json"
-          // Static, developer-authored JSON only — never user input.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
-        />
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
       </head>
       <body>
         {children}

@@ -1,13 +1,21 @@
 {
-  "name": "OMNIEL",
+  "name": "OMNIEL AI",
   "short_name": "OMNIEL",
-  "description": "OMNIEL is an early-stage AI and technology ecosystem being built from Nigeria.",
+  "description": "OMNIEL AI is a technology ecosystem in Nigeria,with focus on building NOVA, a voice-first desktop assistant for everyday work",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f2ebde",
   "theme_color": "#f2ebde",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }

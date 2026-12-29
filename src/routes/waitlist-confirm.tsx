@@ -14,8 +14,8 @@ export const Route = createFileRoute("/waitlist-confirm")({
   head: () =>
     pageHead({
       path: "/waitlist-confirm",
-      title: "Confirm your NOVA waitlist place | OMNIEL",
-      description: "Confirm your place on the NOVA waitlist.",
+      title: "Confirm your NOVA waitlist place | OMNIEL AI",
+      description: "Confirm your place on the NOVA beta waitlist.",
       noindex: true,
     }),
   component: ConfirmWaitlist,

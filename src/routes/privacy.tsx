@@ -10,11 +10,11 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead({
       path: "/privacy",
-      title: "Privacy policy | OMNIEL",
+      title: "Privacy policy | OMNIEL AI",
       description:
         "What omniel.com.ng collects, why we hold it, who processes it, and how to have it removed.",
-      ogTitle: "Privacy policy | OMNIEL",
-      ogDescription: "A plain-language privacy policy for the OMNIEL website.",
+      ogTitle: "Privacy policy | OMNIEL AI",
+      ogDescription: "A plain-language privacy policy for the OMNIEL AI website.",
     }),
   component: PrivacyPolicy,
 });
@@ -306,9 +306,10 @@ function PrivacyPolicy() {
                     waitlist and an optional voice assistant.
                   </BodyCopy>
                   <BodyCopy>
-                    OMNIEL is an early-stage technology company based in Nigeria. The website does
-                    not have accounts, logins, user profiles or a customer portal. If you email us
-                    directly, that message is handled under this policy too.
+                    OMNIEL AI is the brand of OMNIEL AI LIMITED, a CAC-registered technology company
+                    based in Nigeria. The website does not have accounts, logins, user profiles or a
+                    customer portal. If you email us directly, that message is handled under this
+                    policy too.
                   </BodyCopy>
                   <BodyCopy>
                     For this website, OMNIEL is the organisation responsible for the information
@@ -319,8 +320,8 @@ function PrivacyPolicy() {
                   <p className="eyebrow">Scope</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     This policy covers this website only. NOVA, VYREN, ARVO and KIWI are separate
-                    products. When they become publicly available, they will have their own notices.
-                    This page will be updated before any new data practice starts on this site.
+                    products and are not covered by this website policy. This page will be updated
+                    before any new data practice starts on this site.
                   </p>
                 </div>
               </div>
