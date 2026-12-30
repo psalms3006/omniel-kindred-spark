@@ -20,7 +20,7 @@ import {
 } from "@/lib/agent";
 import { usePageContext } from "@/hooks/use-page-context";
 import { cn } from "@/lib/utils";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -60,17 +60,12 @@ export function AgentChat() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [sessionId, setSessionId] = useState<string>("");
+  const [sessionId, setSessionId] = useState<string>(crypto.randomUUID());
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [pendingActions, setPendingActions] = useState<PendingAction[]>([]);
   const [permissionRequests, setPermissionRequests] = useState<PermissionRequestUI[]>([]);
   const [isTyping, setIsTyping] = useState(false);
-
-  // Initialize a client-only session ID after hydration so SSR and client match.
-  useEffect(() => {
-    setSessionId((prev) => prev || crypto.randomUUID());
-  }, []);
 
   // Welcome message on first load.
   useEffect(() => {
@@ -474,6 +469,8 @@ export function AgentChat() {
             <div ref={messagesEndRef} />
           </div>
         </ScrollArea>
+
+        <ScrollBar />
 
         {/* Input area */}
         <form onSubmit={sendMessage} className="p-4 border-t border-hairline bg-surface">
