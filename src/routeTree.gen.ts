@@ -23,7 +23,6 @@ import { Route as ApiWaitlistRouteImport } from './routes/api/waitlist'
 import { Route as ApiWaitlistConfirmRouteImport } from './routes/api/waitlist-confirm'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
-import { Route as ApiAgentChatRouteImport } from './routes/api/agent/chat'
 import { Route as ApiAgentToolsRouteImport } from './routes/api/agent/tools'
 import { Route as ApiLivekitTokenRouteImport } from './routes/api/livekit/token'
 
@@ -97,11 +96,6 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAgentChatRoute = ApiAgentChatRouteImport.update({
-  id: '/api/agent/chat',
-  path: '/api/agent/chat',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiAgentToolsRoute = ApiAgentToolsRouteImport.update({
   id: '/api/agent/tools',
   path: '/api/agent/tools',
@@ -128,7 +122,6 @@ export interface FileRoutesByFullPath {
   '/api/waitlist-confirm': typeof ApiWaitlistConfirmRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
-  '/api/agent/chat': typeof ApiAgentChatRoute
   '/api/agent/tools': typeof ApiAgentToolsRoute
   '/api/livekit/token': typeof ApiLivekitTokenRoute
 }
@@ -147,7 +140,6 @@ export interface FileRoutesByTo {
   '/api/waitlist-confirm': typeof ApiWaitlistConfirmRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products': typeof ProductsIndexRoute
-  '/api/agent/chat': typeof ApiAgentChatRoute
   '/api/agent/tools': typeof ApiAgentToolsRoute
   '/api/livekit/token': typeof ApiLivekitTokenRoute
 }
@@ -167,7 +159,6 @@ export interface FileRoutesById {
   '/api/waitlist-confirm': typeof ApiWaitlistConfirmRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/products/': typeof ProductsIndexRoute
-  '/api/agent/chat': typeof ApiAgentChatRoute
   '/api/agent/tools': typeof ApiAgentToolsRoute
   '/api/livekit/token': typeof ApiLivekitTokenRoute
 }
@@ -188,7 +179,6 @@ export interface FileRouteTypes {
     | '/api/waitlist-confirm'
     | '/products/$slug'
     | '/products/'
-    | '/api/agent/chat'
     | '/api/agent/tools'
     | '/api/livekit/token'
   fileRoutesByTo: FileRoutesByTo
@@ -207,7 +197,6 @@ export interface FileRouteTypes {
     | '/api/waitlist-confirm'
     | '/products/$slug'
     | '/products'
-    | '/api/agent/chat'
     | '/api/agent/tools'
     | '/api/livekit/token'
   id:
@@ -226,7 +215,6 @@ export interface FileRouteTypes {
     | '/api/waitlist-confirm'
     | '/products/$slug'
     | '/products/'
-    | '/api/agent/chat'
     | '/api/agent/tools'
     | '/api/livekit/token'
   fileRoutesById: FileRoutesById
@@ -246,7 +234,6 @@ export interface RootRouteChildren {
   ApiWaitlistConfirmRoute: typeof ApiWaitlistConfirmRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
-  ApiAgentChatRoute: typeof ApiAgentChatRoute
   ApiAgentToolsRoute: typeof ApiAgentToolsRoute
   ApiLivekitTokenRoute: typeof ApiLivekitTokenRoute
 }
@@ -351,13 +338,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/agent/chat': {
-      id: '/api/agent/chat'
-      path: '/api/agent/chat'
-      fullPath: '/api/agent/chat'
-      preLoaderRoute: typeof ApiAgentChatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/agent/tools': {
       id: '/api/agent/tools'
       path: '/api/agent/tools'
@@ -390,7 +370,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiWaitlistConfirmRoute: ApiWaitlistConfirmRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   ProductsIndexRoute: ProductsIndexRoute,
-  ApiAgentChatRoute: ApiAgentChatRoute,
   ApiAgentToolsRoute: ApiAgentToolsRoute,
   ApiLivekitTokenRoute: ApiLivekitTokenRoute,
 }
